@@ -12,7 +12,7 @@ function teamAvg(id, key) {
 
 export default function DecisionPage() {
   return (
-    <AppShell title="Decision Room" back="/evaluate">
+    <AppShell title="Selection & Decision" back="/evaluate">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="font-display text-2xl font-semibold text-ink">Make Your Decision</h1>
         <span className="flex items-center gap-1.5 rounded-full bg-ai px-3 py-1 text-xs font-semibold text-ai-ink">
@@ -95,7 +95,7 @@ export default function DecisionPage() {
                 </div>
 
                 <Button
-                  href="/offer"
+                  href="/background-checks"
                   full
                   size="md"
                   variant={rec ? "primary" : "ghost"}

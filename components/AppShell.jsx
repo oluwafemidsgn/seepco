@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   Briefcase,
+  Workflow,
   Users,
   CalendarDays,
   BarChart3,
@@ -19,6 +20,7 @@ import { Avatar } from "./ui";
 const NAV = [
   { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Jobs", href: "/jobs", icon: Briefcase },
+  { label: "Hiring Lifecycle", href: "/stages", icon: Workflow },
   { label: "Candidates", href: "/pipeline", icon: Users },
   { label: "Schedule", href: "/schedule", icon: CalendarDays },
   { label: "Analytics", href: "/analytics", icon: BarChart3 },
@@ -40,6 +42,15 @@ function Sidebar() {
           const active =
             pathname === href ||
             (href === "/jobs" && pathname.startsWith("/jobs")) ||
+            (href === "/stages" &&
+              (pathname.startsWith("/stages") ||
+                pathname.startsWith("/requisitions") ||
+                pathname.startsWith("/sourcing") ||
+                pathname.startsWith("/assessments") ||
+                pathname.startsWith("/background-checks") ||
+                pathname.startsWith("/offer") ||
+                pathname.startsWith("/onboarding") ||
+                pathname.startsWith("/quality-of-hire"))) ||
             (href === "/pipeline" &&
               (pathname.startsWith("/pipeline") || pathname.startsWith("/candidates")));
           return (

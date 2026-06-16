@@ -61,7 +61,7 @@ export default function OfferPage() {
         </div>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-4 animate-fade-up">
-          <Button href="/dashboard" size="lg">
+          <Button href="/onboarding" size="lg">
             View Onboarding Checklist →
           </Button>
           <Button href="/dashboard" variant="ghost" size="lg">

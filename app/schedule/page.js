@@ -27,6 +27,7 @@ const AVAILABLE = {
 export default function SchedulePage() {
   const router = useRouter();
   const [slot, setSlot] = useState({ d: 2, t: 2 }); // Wed 11:00
+  const [round, setRound] = useState("Round 1");
   const [type, setType] = useState("Video");
   const [selected, setSelected] = useState(["tosin", "kemi"]);
 
@@ -99,6 +100,25 @@ export default function SchedulePage() {
           </div>
 
           <div className="mt-5">
+            <p className="mb-2 text-xs font-medium text-muted">Interview round</p>
+            <div className="flex flex-wrap gap-2">
+              {["Round 1", "Round 2", "Panel"].map((r) => (
+                <button
+                  key={r}
+                  onClick={() => setRound(r)}
+                  className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+                    round === r
+                      ? "bg-brand-50 text-brand ring-1 ring-brand/30"
+                      : "bg-surface-2 text-muted"
+                  }`}
+                >
+                  {r}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-5">
             <p className="mb-2 text-xs font-medium text-muted">Interview type</p>
             <div className="grid grid-cols-2 gap-2">
               {[
@@ -152,7 +172,7 @@ export default function SchedulePage() {
           {/* Confirmation row */}
           <div className="mt-5 rounded-2xl bg-surface-2 p-4 text-sm">
             <Conf icon={Clock} label="When">
-              {chosenDay.day} Jun {chosenDay.date}, {chosenTime} · 45 min
+              {chosenDay.day} Jun {chosenDay.date}, {chosenTime} · {round}
             </Conf>
             <Conf icon={type === "Video" ? Video : MapPin} label="Type">
               {type} interview

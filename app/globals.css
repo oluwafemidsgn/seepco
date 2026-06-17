@@ -1,8 +1,15 @@
 @import "tailwindcss";
 
-/* Single typeface — IBM Plex Sans, three weights (400/500/600).
-   Tight letter-spacing carries the aesthetic; never default tracking. */
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap");
+/* Single typeface — Overused Grotesk (uncut.wtf), self-hosted variable font.
+   One file covers the full weight axis; tight letter-spacing carries the
+   aesthetic — never default tracking. */
+@font-face {
+  font-family: "Overused Grotesk";
+  src: url("/fonts/OverusedGrotesk-VF.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
   /* Brand — one quiet blue accent (#0F65EF), used sparingly */
@@ -45,8 +52,8 @@
   --radius-card: 24px;
   --radius-btn: 16px;
 
-  --font-display: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Overused Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Overused Grotesk", system-ui, -apple-system, sans-serif;
 }
 
 * {

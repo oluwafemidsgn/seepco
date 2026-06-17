@@ -55,7 +55,7 @@ Follows the Seepco design system in `design.md`. Defined as Tailwind tokens in `
 - **The pixel grid is the brand.** A 3×3 grid of rounded squares (`PixelGlyph`) replaces conventional iconography for anything AI/agent-related; `PixelField` is the large decorative grid (e.g. the login brand panel). Both re-color from the brand ramp.
 - Canvas `#fafafb` (grey-50), surface white / `#f4f5f6`.
 - Card radius 24px (`rounded-card`); buttons + inputs are 16px (`rounded-btn`); pills/chips/avatars stay `rounded-full`.
-- **IBM Plex Sans** is the single typeface (weights 400/500/600). Tight negative letter-spacing is load-bearing — headings via the global `h1`–`h4` / `.font-display` rules, body via the global `-0.011em`. Never ship default tracking.
+- **Overused Grotesk** (uncut.wtf) is the single typeface — self-hosted variable font at `public/fonts/OverusedGrotesk-VF.woff2`, loaded via `@font-face` in `globals.css` (weight axis 300–900). Tight negative letter-spacing is load-bearing — headings via the global `h1`–`h4` / `.font-display` rules, body via the global `-0.011em`. Never ship default tracking.
 - Enterprise SaaS feel — heavy white space, clear hierarchy (think Linear / Notion / Vercel).
 
 To re-theme, swap the `--color-brand*` ramp in `app/globals.css`; the grey ramp, radii, type, and pixel grid carry the look unchanged.

@@ -9,7 +9,7 @@ import { Send, Save, Check, Eye, ArrowRight } from "lucide-react";
 const c = getCandidate("adaeze-obi");
 
 const inputCls =
-  "w-full rounded-xl border-0 bg-surface-2 px-4 py-2.5 text-sm text-ink ring-1 ring-line outline-none transition-shadow focus:ring-2 focus:ring-brand";
+  "w-full rounded-btn border-0 bg-surface-2 px-4 py-2.5 text-sm text-ink ring-1 ring-line outline-none transition-colors focus:bg-surface focus:ring-1 focus:ring-brand-400";
 
 function Field({ label, hint, children }) {
   return (
@@ -144,7 +144,7 @@ export default function ExtendOfferPage() {
                   <p>Dear {c.name},</p>
                   <p>
                     We are delighted to offer you the role of{" "}
-                    <span className="font-semibold text-ink">{c.role}</span> at Talenta. This is a{" "}
+                    <span className="font-semibold text-ink">{c.role}</span> at Seepco HR. This is a{" "}
                     {form.type.toLowerCase()} position based in Lagos (Hybrid).
                   </p>
                   <p>

@@ -1,10 +1,9 @@
 import AppShell from "@/components/AppShell";
-import { Card, AIBadge } from "@/components/ui";
+import { Card, AIBadge, PixelGlyph } from "@/components/ui";
 import {
   ClipboardList,
   FileText,
   Radar,
-  Sparkles,
   ClipboardCheck,
   CalendarDays,
   Scale,
@@ -46,7 +45,7 @@ const LIFECYCLE = [
     n: 4,
     name: "Screening",
     desc: "AI ranks and shortlists every applicant.",
-    icon: Sparkles,
+    icon: PixelGlyph,
     href: "/jobs/shortlist",
     status: "Active",
     ai: true,
@@ -111,8 +110,8 @@ const LIFECYCLE = [
 
 const statusCls = {
   Complete: "bg-emerald-50 text-emerald-700 ring-emerald-200",
-  Active: "bg-ai text-ai-ink ring-blue-200",
-  Upcoming: "bg-slate-100 text-slate-500 ring-slate-200",
+  Active: "bg-brand-50 text-brand ring-brand-100",
+  Upcoming: "bg-surface-2 text-grey-500 ring-line",
 };
 
 export default function StagesPage() {
@@ -132,7 +131,7 @@ export default function StagesPage() {
       </div>
 
       {/* Progress strip */}
-      <div className="mt-6 flex items-center gap-3 rounded-card bg-surface px-5 py-4 shadow-sm ring-1 ring-line/70">
+      <div className="mt-6 flex items-center gap-3 rounded-card bg-surface px-5 py-4 ring-1 ring-inset ring-line">
         <span className="font-display text-2xl font-semibold text-brand">
           {complete}/{LIFECYCLE.length}
         </span>
@@ -145,7 +144,7 @@ export default function StagesPage() {
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {LIFECYCLE.map((s) => (
           <Link key={s.n} href={s.href} className="group">
-            <Card className="h-full p-5 transition-shadow group-hover:shadow-md">
+            <Card className="h-full p-5 transition-colors group-hover:ring-brand-100">
               <div className="flex items-start justify-between">
                 <span
                   className={`grid h-11 w-11 place-items-center rounded-2xl ${

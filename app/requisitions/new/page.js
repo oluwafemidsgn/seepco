@@ -7,7 +7,7 @@ import { Card, Button } from "@/components/ui";
 import { Clock, Send, Check, ArrowRight } from "lucide-react";
 
 const inputCls =
-  "w-full rounded-xl border-0 bg-surface-2 px-4 py-2.5 text-sm text-ink ring-1 ring-line outline-none transition-shadow focus:ring-2 focus:ring-brand";
+  "w-full rounded-btn border-0 bg-surface-2 px-4 py-2.5 text-sm text-ink ring-1 ring-line outline-none transition-colors focus:bg-surface focus:ring-1 focus:ring-brand-400";
 
 function Field({ label, children }) {
   return (
@@ -73,7 +73,7 @@ export default function NewRequisitionPage() {
     <AppShell title="New Requisition" back="/stages">
       <div className="mx-auto max-w-xl">
         {/* Status row */}
-        <div className="flex items-center justify-between rounded-card bg-surface px-5 py-4 shadow-sm ring-1 ring-line/70">
+        <div className="flex items-center justify-between rounded-card bg-surface px-5 py-4 ring-1 ring-inset ring-line">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">
               Stage 1 · Workforce Planning

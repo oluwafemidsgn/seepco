@@ -1,7 +1,7 @@
 import AppShell from "@/components/AppShell";
-import { Card, Avatar, Button, AIBadge } from "@/components/ui";
+import { Card, Avatar, Button, AIBadge, PixelGlyph } from "@/components/ui";
 import { TOP_THREE, getCandidate, SCORECARD, TEAM_SCORES, INTERVIEWERS } from "@/lib/data";
-import { Sparkles, Check } from "lucide-react";
+import { Check } from "lucide-react";
 
 const RECOMMENDED = "adaeze-obi";
 
@@ -15,8 +15,8 @@ export default function DecisionPage() {
     <AppShell title="Selection & Decision" back="/evaluate">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="font-display text-2xl font-semibold text-ink">Make Your Decision</h1>
-        <span className="flex items-center gap-1.5 rounded-full bg-ai px-3 py-1 text-xs font-semibold text-ai-ink">
-          <Sparkles size={13} /> AI Recommendation: Adaeze Obi
+        <span className="flex items-center gap-1.5 rounded-full bg-ai px-3 py-1 text-xs font-semibold text-ai-ink ring-1 ring-inset ring-brand-100">
+          <PixelGlyph size={12} /> AI Recommendation: Adaeze Obi
         </span>
       </div>
       <p className="mt-1.5 text-muted">
@@ -34,7 +34,7 @@ export default function DecisionPage() {
             >
               {rec && (
                 <div className="flex items-center justify-center gap-1.5 bg-brand py-1.5 text-xs font-semibold text-white">
-                  <Sparkles size={13} /> AI Recommended Pick
+                  <PixelGlyph size={12} tone="onBrand" /> AI Recommended Pick
                 </div>
               )}
 
@@ -50,7 +50,7 @@ export default function DecisionPage() {
                 </div>
 
                 {/* Overall AI score */}
-                <div className="mt-4 flex items-center justify-between rounded-xl bg-ai/40 px-4 py-3">
+                <div className="mt-4 flex items-center justify-between rounded-xl bg-ai px-4 py-3 ring-1 ring-inset ring-brand-100">
                   <span className="text-sm font-medium text-ai-ink">Overall AI score</span>
                   <span className="font-display text-2xl font-semibold text-ai-ink">{c.score}</span>
                 </div>
@@ -87,7 +87,7 @@ export default function DecisionPage() {
                 {/* AI synthesized summary */}
                 <div className="mt-5 rounded-xl bg-surface-2 p-4">
                   <div className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-ai-ink">
-                    <Sparkles size={12} /> AI synthesis
+                    <PixelGlyph size={11} /> AI synthesis
                   </div>
                   <p className="text-sm leading-relaxed text-slate-600">
                     {twoSentences(c.summary)}

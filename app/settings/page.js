@@ -1,6 +1,5 @@
 import AppShell from "@/components/AppShell";
-import { Card, Avatar, Button, AIBadge } from "@/components/ui";
-import { Sparkles } from "lucide-react";
+import { Card, Avatar, Button, AIBadge, PixelGlyph } from "@/components/ui";
 
 export default function SettingsPage() {
   return (
@@ -15,12 +14,12 @@ export default function SettingsPage() {
             <Avatar name="Tosin Adeyemi" size={64} />
             <div>
               <p className="font-semibold text-ink">Tosin Adeyemi</p>
-              <p className="text-sm text-muted">Head of Design · tosin@talenta.io</p>
+              <p className="text-sm text-muted">Head of Design · tosin@seepco.io</p>
             </div>
           </div>
           <div className="mt-5 space-y-3">
             <Field label="Full name" value="Tosin Adeyemi" />
-            <Field label="Email" value="tosin@talenta.io" />
+            <Field label="Email" value="tosin@seepco.io" />
             <Field label="Role" value="Head of Design" />
           </div>
           <Button variant="ghost" size="sm" className="mt-4">
@@ -40,8 +39,8 @@ export default function SettingsPage() {
             <Toggle label="Suggest shortlists" desc="Surface strong matches for review" on />
             <Toggle label="Email digests" desc="Daily summary of pipeline activity" />
           </div>
-          <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-ai/40 p-4 text-sm text-ai-ink ring-1 ring-blue-100">
-            <Sparkles size={16} className="mt-0.5 shrink-0" />
+          <div className="mt-5 flex items-start gap-2.5 rounded-xl bg-ai p-4 text-sm text-ai-ink ring-1 ring-inset ring-brand-100">
+            <PixelGlyph size={15} className="mt-0.5" />
             AI features run on your workspace data only and never train shared models.
           </div>
         </Card>
@@ -56,7 +55,7 @@ function Field({ label, value }) {
       <span className="mb-1 block text-xs font-medium text-muted">{label}</span>
       <input
         defaultValue={value}
-        className="w-full rounded-xl border-0 bg-surface-2 px-3.5 py-2.5 text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+        className="w-full rounded-btn border-0 bg-surface-2 px-3.5 py-2.5 text-sm text-ink ring-1 ring-line outline-none focus:bg-surface focus:ring-1 focus:ring-brand-400"
       />
     </label>
   );
@@ -71,10 +70,10 @@ function Toggle({ label, desc, on }) {
       </div>
       <span
         className={`flex h-6 w-11 shrink-0 items-center rounded-full px-0.5 transition-colors ${
-          on ? "justify-end bg-brand" : "justify-start bg-slate-300"
+          on ? "justify-end bg-brand" : "justify-start bg-grey-300"
         }`}
       >
-        <span className="h-5 w-5 rounded-full bg-white shadow" />
+        <span className="h-5 w-5 rounded-full bg-white ring-1 ring-black/5" />
       </span>
     </div>
   );

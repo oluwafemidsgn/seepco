@@ -1,6 +1,6 @@
 import AppShell from "@/components/AppShell";
-import { Card, AIBadge } from "@/components/ui";
-import { ArrowUpRight, ArrowDownRight, Sparkles } from "lucide-react";
+import { Card, AIBadge, PixelGlyph } from "@/components/ui";
+import { ArrowUpRight, ArrowDownRight } from "lucide-react";
 
 const KPIS = [
   { label: "Time to Hire", value: "18 days", delta: "−6 days", good: true },
@@ -56,7 +56,7 @@ export default function AnalyticsPage() {
             {BARS.map((b) => (
               <div key={b.m} className="flex flex-1 flex-col items-center gap-2">
                 <div
-                  className="w-full rounded-t-lg bg-gradient-to-t from-brand to-sky-400"
+                  className="w-full rounded-t-lg bg-brand"
                   style={{ height: `${b.v}%` }}
                 />
                 <span className="text-xs text-muted">{b.m}</span>
@@ -85,9 +85,9 @@ export default function AnalyticsPage() {
         </Card>
       </div>
 
-      <Card className="mt-4 flex items-start gap-3 bg-ai/40 p-5 ring-1 ring-blue-200">
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white text-ai-ink shadow-sm">
-          <Sparkles size={17} />
+      <Card className="mt-4 flex items-start gap-3 bg-ai p-5 ring-brand-100">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white ring-1 ring-brand-100">
+          <PixelGlyph size={16} />
         </span>
         <p className="text-sm text-ai-ink">
           <span className="font-semibold">AI insight:</span> Your shortlist-to-offer conversion is

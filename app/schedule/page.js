@@ -76,7 +76,7 @@ export default function SchedulePage() {
                         isSel
                           ? "bg-brand text-white"
                           : avail
-                          ? "bg-ai text-ai-ink hover:bg-blue-200"
+                          ? "bg-ai text-ai-ink ring-1 ring-inset ring-brand-100 hover:bg-brand-100"
                           : "bg-surface-2/60 text-transparent"
                       }`}
                     >

@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Talenta — AI Recruitment Platform",
+  title: "Seepco HR — AI Recruitment Platform",
   description: "AI-powered recruitment platform — proof of concept",
 };
 

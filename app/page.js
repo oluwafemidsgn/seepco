@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { Button } from "@/components/ui";
-import { Sparkles } from "lucide-react";
+import { Button, PixelGlyph, PixelField } from "@/components/ui";
 
 export default function LoginPage() {
   return (
@@ -23,8 +22,8 @@ export default function LoginPage() {
               <label className="mb-1.5 block text-sm font-medium text-ink">Email</label>
               <input
                 type="email"
-                defaultValue="tosin@talenta.io"
-                className="w-full rounded-xl border-0 bg-surface-2 px-4 py-3 text-sm text-ink ring-1 ring-line outline-none transition-shadow placeholder:text-slate-400 focus:ring-2 focus:ring-brand"
+                defaultValue="tosin@seepco.io"
+                className="w-full rounded-btn border-0 bg-surface-2 px-4 py-3 text-sm text-ink ring-1 ring-line outline-none transition-colors placeholder:text-slate-400 focus:bg-surface focus:ring-1 focus:ring-brand-400"
                 placeholder="you@company.com"
               />
             </div>
@@ -38,7 +37,7 @@ export default function LoginPage() {
               <input
                 type="password"
                 defaultValue="password"
-                className="w-full rounded-xl border-0 bg-surface-2 px-4 py-3 text-sm text-ink ring-1 ring-line outline-none transition-shadow focus:ring-2 focus:ring-brand"
+                className="w-full rounded-btn border-0 bg-surface-2 px-4 py-3 text-sm text-ink ring-1 ring-line outline-none transition-colors focus:bg-surface focus:ring-1 focus:ring-brand-400"
                 placeholder="••••••••"
               />
             </div>
@@ -49,7 +48,7 @@ export default function LoginPage() {
           </form>
 
           <p className="mt-8 text-center text-xs text-muted">
-            New to Talenta?{" "}
+            New to Seepco HR?{" "}
             <Link href="/dashboard" className="font-medium text-brand hover:underline">
               Request access
             </Link>
@@ -59,23 +58,32 @@ export default function LoginPage() {
 
       {/* Brand side */}
       <div className="relative hidden overflow-hidden bg-brand lg:block">
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            background:
-              "radial-gradient(600px 600px at 20% 20%, rgba(255,255,255,0.35), transparent), radial-gradient(700px 700px at 90% 80%, rgba(208,225,253,0.5), transparent)",
-          }}
+        <PixelField
+          tone="onBrand"
+          rows={6}
+          cols={6}
+          cell={15}
+          gap={11}
+          className="absolute -right-6 -top-6 opacity-90"
+        />
+        <PixelField
+          tone="onBrand"
+          rows={5}
+          cols={5}
+          cell={13}
+          gap={10}
+          className="absolute -bottom-4 -left-4 opacity-70"
         />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold backdrop-blur">
-            <Sparkles size={14} /> AI-Powered Hiring
+            <PixelGlyph size={13} tone="onBrand" /> AI-Powered Hiring
           </span>
           <div>
             <h2 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight">
               From job brief to signed offer — guided by AI at every step.
             </h2>
             <p className="mt-5 max-w-md text-white/80">
-              Talenta writes your job descriptions, screens every applicant, ranks your shortlist,
+              Seepco HR writes your job descriptions, screens every applicant, ranks your shortlist,
               and helps your team decide together.
             </p>
             <div className="mt-8 flex gap-8">
@@ -84,7 +92,7 @@ export default function LoginPage() {
               <Stat value="3×" label="Faster shortlisting" />
             </div>
           </div>
-          <p className="text-sm text-white/60">© 2026 Talenta. Proof of concept.</p>
+          <p className="text-sm text-white/60">© 2026 Seepco HR. Proof of concept.</p>
         </div>
       </div>
     </div>

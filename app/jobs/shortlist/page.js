@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import AppShell from "@/components/AppShell";
-import { Card, Avatar, ScorePill, Button, AIBadge } from "@/components/ui";
+import { Card, Avatar, ScorePill, Button, AIBadge, PixelGlyph } from "@/components/ui";
 import { CANDIDATES } from "@/lib/data";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 const FILTERS = ["All", "Strong Match", "Good Match", "Possible"];
 
@@ -54,7 +54,7 @@ export default function ShortlistPage() {
       {/* Candidate list */}
       <div className="mt-5 space-y-3">
         {list.map((c) => (
-          <Card key={c.id} className="p-5 transition-shadow hover:shadow-md">
+          <Card key={c.id} className="p-5 transition-colors hover:ring-brand-100">
             <div className="flex flex-wrap items-start gap-4">
               <Avatar name={c.name} size={52} />
 
@@ -67,8 +67,8 @@ export default function ShortlistPage() {
                   {c.role} · {c.company}
                 </p>
 
-                <p className="mt-2.5 flex items-start gap-1.5 text-sm text-slate-600">
-                  <Sparkles size={15} className="mt-0.5 shrink-0 text-ai-ink" />
+                <p className="mt-2.5 flex items-start gap-1.5 text-sm text-grey-700">
+                  <PixelGlyph size={14} className="mt-0.5" />
                   {c.reason}
                 </p>
 

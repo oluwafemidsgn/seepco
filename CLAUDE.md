@@ -1,4 +1,4 @@
-# Talenta — AI Recruitment Platform (POC)
+# Seepco HR — AI Recruitment Platform (POC)
 
 Proof-of-concept for an AI-powered recruitment platform. Client demo, not a dev prototype — design quality and a complete, navigable flow are the priority. All data is mock; there are **no real API calls**.
 
@@ -21,8 +21,8 @@ npm start        # serve the production build
 
 - `app/` — App Router pages, one folder per screen.
 - `components/AppShell.jsx` — sidebar + top bar shell. Wrap every **inner** screen in it (`<AppShell title back fullBleed>`). Login (`/`), `/jobs/posted`, and `/offer` are full-page and don't use the sidebar layout the same way.
-- `components/ui.jsx` — shared primitives: `Avatar`, `AIBadge`, `StatusBadge`, `ScorePill`, `Button`, `Card`, `ScoreBar`. Reuse these; don't hand-roll new button/card styles.
-- `components/Logo.jsx` — the Talenta wordmark/mark.
+- `components/ui.jsx` — shared primitives: `Avatar`, `AIBadge`, `StatusBadge`, `ScorePill`, `Button`, `Card`, `ScoreBar`, plus the brand `PixelGlyph` / `PixelField`. Reuse these; don't hand-roll new button/card styles.
+- `components/Logo.jsx` — the Seepco HR wordmark + pixel-grid mark.
 - `lib/data.js` — **all** mock data: `CANDIDATES`, `SCORECARD`, `STATS`, `ACTIVE_JOBS`, `KANBAN`, `TEAM_SCORES`, `INTERVIEWERS`. One candidate set flows across shortlist → profile → kanban → decision room, so edits here ripple everywhere — keep it consistent.
 
 ## Screen map (12 screens + 2 nav targets)
@@ -47,25 +47,21 @@ Navigation is wired end-to-end — every button goes somewhere. "Move to Intervi
 
 ## Design language
 
-Defined as Tailwind tokens in `app/globals.css` under `@theme`:
+Follows the Seepco design system in `design.md`. Defined as Tailwind tokens in `app/globals.css` under `@theme`. The brief: **quiet, restrained, not "AI-looking"** — no gradients, no resting shadows.
 
-- Brand blue `#0f65ef` (`bg-brand`, `text-brand`)
-- **AI soft-blue** `#d0e1fd` (`bg-ai` / `text-ai-ink`) — use the `AIBadge` / `bg-ai` styling **wherever AI generated or scored something**. This is the signature "AI moment".
-- Canvas `#f7fafc`, surface white / `#f6f6f6`
-- Card radius 24px (`rounded-card`); buttons are pill (`rounded-full`) or 12px (`rounded-btn`)
-- Negative letter-spacing on all headings (handled globally for `h1`–`h4` / `.font-display`)
+- **Quiet greys, one loud accent.** Built almost entirely from an 11-step grey ramp (`grey-50`…`grey-950`) on near-white surfaces. Brand blue `#0F65EF` (`bg-brand`, `text-brand`) appears sparingly — it should feel like an event.
+- **No gradients, no shadows on cards.** Hierarchy comes from nested grey-on-white surfaces and `ring-1 ring-line` **hairline borders**, never drop shadows or gradient fills. Hover lifts with a brand-tinted ring, not a shadow.
+- **AI accent is quiet, not glittery.** `bg-ai` (= `brand-50`) + `text-ai-ink` (= brand) + a `PixelGlyph`, with a `ring-brand-100` hairline — use this **wherever AI generated or scored something**. The old Sparkles/soft-blue "AI moment" is gone.
+- **The pixel grid is the brand.** A 3×3 grid of rounded squares (`PixelGlyph`) replaces conventional iconography for anything AI/agent-related; `PixelField` is the large decorative grid (e.g. the login brand panel). Both re-color from the brand ramp.
+- Canvas `#fafafb` (grey-50), surface white / `#f4f5f6`.
+- Card radius 24px (`rounded-card`); buttons + inputs are 16px (`rounded-btn`); pills/chips/avatars stay `rounded-full`.
+- **IBM Plex Sans** is the single typeface (weights 400/500/600). Tight negative letter-spacing is load-bearing — headings via the global `h1`–`h4` / `.font-display` rules, body via the global `-0.011em`. Never ship default tracking.
 - Enterprise SaaS feel — heavy white space, clear hierarchy (think Linear / Notion / Vercel).
 
-### Font caveat
-
-The brief specified "Charlie Display from Fontshare", but **that font does not exist on Fontshare** (the API returns empty for it). So:
-- `'Charlie Display'` is declared first in `--font-display` — used automatically if the client has it licensed/installed.
-- **Clash Display** (a real Fontshare face, closest match) is loaded as the visible fallback, then `system-ui`.
-
-To swap in the real Charlie Display files, update the `@import` and `--font-display` in `app/globals.css` — it's a one-line change.
+To re-theme, swap the `--color-brand*` ramp in `app/globals.css`; the grey ramp, radii, type, and pixel grid carry the look unchanged.
 
 ## Conventions
 
 - Client interactivity (forms, filters, tabs, calendar, stars) uses `"use client"` + local `useState`. Pages that are purely presentational stay server components.
 - Keep every empty state filled with content and every screen presentation-ready.
-- Naming, placeholder copy, and brand ("Talenta") are placeholders — easy global swaps if real values arrive.
+- Naming, placeholder copy, and brand ("Seepco HR") are placeholders — easy global swaps if real values arrive.

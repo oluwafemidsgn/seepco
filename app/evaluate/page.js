@@ -63,7 +63,7 @@ export default function EvaluatePage() {
                 <textarea
                   rows={2}
                   placeholder={`Notes on ${crit.label.toLowerCase()}…`}
-                  className="mt-2.5 w-full resize-none rounded-xl border-0 bg-surface-2 px-3.5 py-2.5 text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+                  className="mt-2.5 w-full resize-none rounded-btn border-0 bg-surface-2 px-3.5 py-2.5 text-sm text-ink ring-1 ring-line outline-none transition-colors focus:bg-surface focus:ring-1 focus:ring-brand-400"
                 />
               </div>
             ))}

@@ -1,7 +1,7 @@
 import AppShell from "@/components/AppShell";
-import { Card, StatusBadge, Button, AIBadge } from "@/components/ui";
+import { Card, StatusBadge, Button, AIBadge, PixelGlyph } from "@/components/ui";
 import { ACTIVE_JOBS } from "@/lib/data";
-import { Plus, ArrowRight, Users, Sparkles, ListChecks, Clock } from "lucide-react";
+import { Plus, ArrowRight, Users, ListChecks, Clock } from "lucide-react";
 
 const PIPELINE = ["Sourcing", "Screening", "Shortlist", "Interview", "Decision"];
 
@@ -57,7 +57,7 @@ export default function JobsPage() {
         {/* Quick stats */}
         <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <QuickStat icon={Users} label="Applications" value="47" />
-          <QuickStat icon={Sparkles} label="AI Screened" value="47" ai />
+          <QuickStat icon={PixelGlyph} label="AI Screened" value="47" ai />
           <QuickStat icon={ListChecks} label="Shortlisted" value="12" />
           <QuickStat icon={Clock} label="Pending Review" value="5" />
         </div>
@@ -97,8 +97,8 @@ export default function JobsPage() {
 
 function QuickStat({ icon: Icon, label, value, ai }) {
   return (
-    <div className={`rounded-2xl p-4 ${ai ? "bg-ai/50 ring-1 ring-blue-200" : "bg-surface-2"}`}>
-      <Icon size={18} className={ai ? "text-ai-ink" : "text-slate-400"} />
+    <div className={`rounded-2xl p-4 ${ai ? "bg-ai ring-1 ring-inset ring-brand-100" : "bg-surface-2"}`}>
+      <Icon size={18} className={ai ? "text-ai-ink" : "text-grey-400"} />
       <p className="mt-2 font-display text-2xl font-semibold text-ink">{value}</p>
       <p className="text-xs text-muted">{label}</p>
     </div>

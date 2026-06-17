@@ -38,7 +38,7 @@ export default function RolePostedPage() {
 
 function Meta({ label, value }) {
   return (
-    <div className="rounded-2xl bg-surface px-3 py-4 shadow-sm ring-1 ring-line">
+    <div className="rounded-2xl bg-surface px-3 py-4 ring-1 ring-inset ring-line">
       <p className="text-xs text-muted">{label}</p>
       <p className="mt-1 text-sm font-semibold leading-snug text-ink">{value}</p>
     </div>

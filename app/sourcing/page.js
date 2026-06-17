@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import AppShell from "@/components/AppShell";
-import { Card, Button } from "@/components/ui";
-import { Linkedin, Globe, Users, Briefcase, Building, Sparkles, ArrowRight } from "lucide-react";
+import { Card, Button, PixelGlyph } from "@/components/ui";
+import { Linkedin, Globe, Users, Briefcase, Building, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 const CHANNELS = [
@@ -34,9 +34,9 @@ export default function SourcingPage() {
         <p className="mt-1 text-muted">{total} applicants from active channels</p>
 
         {/* AI tip chip */}
-        <div className="mt-5 flex items-start gap-3 rounded-card bg-ai/60 px-5 py-4 ring-1 ring-blue-200">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white text-ai-ink shadow-sm">
-            <Sparkles size={16} />
+        <div className="mt-5 flex items-start gap-3 rounded-card bg-ai px-5 py-4 ring-1 ring-inset ring-brand-100">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white ring-1 ring-brand-100">
+            <PixelGlyph size={15} />
           </span>
           <p className="text-sm text-ai-ink">
             <span className="font-semibold">AI suggests LinkedIn and Referrals</span> are performing
@@ -51,7 +51,7 @@ export default function SourcingPage() {
               <Card key={c.id} className="flex items-center gap-4 p-5">
                 <span
                   className={`grid h-11 w-11 shrink-0 place-items-center rounded-2xl ${
-                    on ? "bg-brand-50 text-brand" : "bg-surface-2 text-slate-400"
+                    on ? "bg-brand-50 text-brand" : "bg-surface-2 text-grey-400"
                   }`}
                 >
                   <c.icon size={20} />
@@ -60,8 +60,8 @@ export default function SourcingPage() {
                   <div className="flex items-center gap-2">
                     <h3 className="font-display text-base font-semibold text-ink">{c.name}</h3>
                     {c.hot && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-ai px-2 py-0.5 text-[11px] font-semibold text-ai-ink">
-                        <Sparkles size={10} /> Top source
+                      <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold text-brand ring-1 ring-inset ring-brand-100">
+                        <PixelGlyph size={9} /> Top source
                       </span>
                     )}
                   </div>
@@ -73,11 +73,11 @@ export default function SourcingPage() {
                   onClick={() => toggle(c.id)}
                   aria-pressed={on}
                   className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
-                    on ? "bg-brand" : "bg-slate-200"
+                    on ? "bg-brand" : "bg-grey-200"
                   }`}
                 >
                   <span
-                    className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow-sm transition-all ${
+                    className={`absolute top-1 h-5 w-5 rounded-full bg-white ring-1 ring-black/5 transition-all ${
                       on ? "left-6" : "left-1"
                     }`}
                   />

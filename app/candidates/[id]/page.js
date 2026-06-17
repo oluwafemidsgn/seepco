@@ -2,9 +2,9 @@
 
 import { use, useState } from "react";
 import AppShell from "@/components/AppShell";
-import { Card, Avatar, AIBadge, Button, ScoreBar, ScorePill } from "@/components/ui";
+import { Card, Avatar, AIBadge, Button, ScoreBar, ScorePill, PixelGlyph } from "@/components/ui";
 import { getCandidate, SCORECARD } from "@/lib/data";
-import { MapPin, Mail, Building2, CalendarPlus, Sparkles, Briefcase } from "lucide-react";
+import { MapPin, Mail, Building2, CalendarPlus, Briefcase } from "lucide-react";
 
 const TABS = ["AI Assessment", "Overview", "CV Summary", "Notes"];
 
@@ -81,7 +81,7 @@ export default function CandidateProfile({ params }) {
           <select
             value={stage}
             onChange={(e) => setStage(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border-0 bg-surface-2 px-3 py-2.5 text-sm font-medium text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+            className="mt-1.5 w-full rounded-btn border-0 bg-surface-2 px-3 py-2.5 text-sm font-medium text-ink ring-1 ring-line outline-none focus:bg-surface focus:ring-1 focus:ring-brand-400"
           >
             {["Shortlisted", "Interview", "Offer", "Rejected"].map((s) => (
               <option key={s}>{s}</option>
@@ -96,7 +96,7 @@ export default function CandidateProfile({ params }) {
           <textarea
             rows={3}
             placeholder="Share your impressions with the team…"
-            className="mt-1.5 w-full resize-none rounded-xl border-0 bg-surface-2 px-3 py-2.5 text-sm text-ink ring-1 ring-line outline-none focus:ring-2 focus:ring-brand"
+            className="mt-1.5 w-full resize-none rounded-btn border-0 bg-surface-2 px-3 py-2.5 text-sm text-ink ring-1 ring-line outline-none focus:bg-surface focus:ring-1 focus:ring-brand-400"
           />
           <Button variant="ghost" full size="sm" className="mt-2">
             Save note
@@ -133,9 +133,9 @@ function AIAssessment({ c }) {
         ))}
       </div>
 
-      <div className="mt-7 rounded-2xl bg-ai/40 p-5 ring-1 ring-blue-200">
+      <div className="mt-7 rounded-2xl bg-ai p-5 ring-1 ring-inset ring-brand-100">
         <div className="flex items-center gap-2 text-ai-ink">
-          <Sparkles size={16} />
+          <PixelGlyph size={15} />
           <span className="text-sm font-semibold">AI recommendation</span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-slate-700">{c.summary}</p>
@@ -149,14 +149,14 @@ function Overview({ c }) {
     <div className="space-y-4 text-sm leading-relaxed text-slate-600">
       <p>
         <span className="font-semibold text-ink">{c.name}</span> is currently a {c.role} at{" "}
-        {c.company}, based in {c.location}. They were sourced through Talenta's applicant pool and
+        {c.company}, based in {c.location}. They were sourced through Seepco HR's applicant pool and
         automatically screened against the Senior Product Designer scorecard.
       </p>
       <div className="grid grid-cols-2 gap-3">
         <Fact icon={Briefcase} label="Current role" value={c.role} />
         <Fact icon={Building2} label="Company" value={c.company} />
         <Fact icon={MapPin} label="Location" value={c.location} />
-        <Fact icon={Sparkles} label="AI match" value={`${c.score} / 100`} />
+        <Fact icon={PixelGlyph} label="AI match" value={`${c.score} / 100`} />
       </div>
     </div>
   );
@@ -175,8 +175,8 @@ function Fact({ icon: Icon, label, value }) {
 function CVSummary({ c }) {
   return (
     <div className="space-y-4 text-sm leading-relaxed text-slate-600">
-      <p className="rounded-xl bg-ai/30 px-4 py-3 text-ai-ink ring-1 ring-blue-100">
-        <Sparkles size={14} className="mr-1.5 inline" />
+      <p className="rounded-xl bg-ai px-4 py-3 text-ai-ink ring-1 ring-inset ring-brand-100">
+        <PixelGlyph size={13} className="mr-1.5" />
         AI-summarised from a 3-page CV.
       </p>
       <div>

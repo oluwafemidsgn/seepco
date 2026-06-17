@@ -1,12 +1,11 @@
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
-import { Avatar, AIBadge } from "@/components/ui";
+import { Avatar, AIBadge, PixelGlyph } from "@/components/ui";
 import { KANBAN, getCandidate } from "@/lib/data";
-import { Sparkles } from "lucide-react";
 
 const COLUMN_ACCENT = {
-  Shortlisted: "ring-2 ring-brand/30 bg-brand-50/40",
-  Interview: "ring-2 ring-violet-300/50 bg-violet-50/40",
+  Shortlisted: "ring-1 ring-inset ring-brand-100 bg-brand-50/50",
+  Interview: "ring-1 ring-inset ring-line bg-surface-2",
 };
 
 export default function PipelinePage() {
@@ -41,10 +40,10 @@ export default function PipelinePage() {
                 {/* Applied column: greyed stack */}
                 {col === "Applied" && (
                   <div className="relative">
-                    <div className="absolute inset-x-2 -bottom-1.5 h-full rounded-2xl bg-slate-200/50" />
-                    <div className="absolute inset-x-1 -bottom-0.5 h-full rounded-2xl bg-slate-200/70" />
+                    <div className="absolute inset-x-2 -bottom-1.5 h-full rounded-2xl bg-grey-200/50" />
+                    <div className="absolute inset-x-1 -bottom-0.5 h-full rounded-2xl bg-grey-200/70" />
                     <div className="relative rounded-2xl bg-surface p-4 text-center ring-1 ring-line">
-                      <Sparkles size={18} className="mx-auto text-ai-ink" />
+                      <PixelGlyph size={18} className="mx-auto" />
                       <p className="mt-2 font-display text-2xl font-semibold text-ink">47</p>
                       <p className="text-xs text-muted">applicants auto-handled by AI</p>
                     </div>
@@ -57,7 +56,7 @@ export default function PipelinePage() {
                     <Link
                       key={id}
                       href={`/candidates/${id}`}
-                      className="block rounded-2xl bg-surface p-3.5 shadow-sm ring-1 ring-line transition-shadow hover:shadow-md"
+                      className="block rounded-2xl bg-surface p-3.5 ring-1 ring-inset ring-line transition-colors hover:ring-brand-100"
                     >
                       <div className="flex items-center gap-2.5">
                         <Avatar name={c.name} size={34} />
@@ -67,11 +66,11 @@ export default function PipelinePage() {
                         </div>
                       </div>
                       <div className="mt-3 flex items-center justify-between">
-                        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-slate-500">
+                        <span className="rounded-full bg-surface-2 px-2 py-0.5 text-[11px] font-medium text-grey-500">
                           {c.stage}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand to-sky-500 px-2 py-0.5 text-[11px] font-bold text-white">
-                          <Sparkles size={10} /> {c.score}
+                        <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-bold text-brand ring-1 ring-inset ring-brand-100">
+                          <PixelGlyph size={9} /> {c.score}
                         </span>
                       </div>
                     </Link>

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
-import { Card, StatusBadge, Button } from "@/components/ui";
+import { Card, StatusBadge, Button, PixelGlyph } from "@/components/ui";
 import { STATS, ACTIVE_JOBS } from "@/lib/data";
-import { Plus, ArrowUpRight, ArrowDownRight, Minus, Sparkles } from "lucide-react";
+import { Plus, ArrowUpRight, ArrowDownRight, Minus } from "lucide-react";
 
 export default function DashboardPage() {
   return (
@@ -43,9 +43,9 @@ export default function DashboardPage() {
       </div>
 
       {/* AI insight strip */}
-      <div className="mt-4 flex items-center gap-3 rounded-card bg-ai/60 px-5 py-4 ring-1 ring-blue-200">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-white text-ai-ink shadow-sm">
-          <Sparkles size={17} />
+      <div className="mt-4 flex items-center gap-3 rounded-card bg-ai px-5 py-4 ring-1 ring-inset ring-brand-100">
+        <span className="grid h-9 w-9 place-items-center rounded-full bg-white ring-1 ring-brand-100">
+          <PixelGlyph size={16} />
         </span>
         <p className="text-sm text-ai-ink">
           <span className="font-semibold">AI screened 47 new applicants overnight</span> for Senior
@@ -112,7 +112,7 @@ export default function DashboardPage() {
       {/* Floating new role button */}
       <Link
         href="/jobs/new"
-        className="fixed bottom-7 right-7 z-30 flex items-center gap-2 rounded-full bg-brand px-5 py-3.5 font-semibold text-white shadow-lg shadow-brand/40 transition-transform hover:scale-105"
+        className="fixed bottom-7 right-7 z-30 flex items-center gap-2 rounded-full bg-brand px-5 py-3.5 font-semibold text-white transition-transform hover:scale-105"
       >
         <Plus size={20} /> New Role
       </Link>

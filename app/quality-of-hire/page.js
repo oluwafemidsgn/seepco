@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import AppShell from "@/components/AppShell";
-import { Card, Avatar, Button } from "@/components/ui";
+import { Card, Avatar, Button, PixelGlyph } from "@/components/ui";
 import { getCandidate } from "@/lib/data";
-import { Star, Sparkles, CheckCircle2, CalendarDays, Check } from "lucide-react";
+import { Star, CheckCircle2, CalendarDays, Check } from "lucide-react";
 
 const c = getCandidate("adaeze-obi");
 const RATING = 5;
@@ -82,9 +82,9 @@ export default function QualityOfHirePage() {
           </Card>
 
           {/* Hiring quality score */}
-          <Card className="p-5 ring-1 ring-blue-200">
+          <Card className="bg-ai p-5 ring-brand-100">
             <div className="flex items-center gap-2 text-ai-ink">
-              <Sparkles size={15} />
+              <PixelGlyph size={14} />
               <p className="text-xs font-semibold uppercase tracking-wide">Hiring Quality Score</p>
             </div>
             <div className="mt-3 flex items-center gap-4">

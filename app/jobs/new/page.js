@@ -3,9 +3,9 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import AppShell from "@/components/AppShell";
-import { Card, AIBadge, Button } from "@/components/ui";
+import { Card, AIBadge, Button, PixelGlyph } from "@/components/ui";
 import { SCORECARD } from "@/lib/data";
-import { Sparkles, Check, CircleDot } from "lucide-react";
+import { Check, CircleDot } from "lucide-react";
 
 const GENERATED = {
   title: "Senior Product Designer",
@@ -87,7 +87,7 @@ export default function NewRolePage() {
             </Field>
 
             <Button onClick={generate} full size="lg" className="mt-2">
-              <Sparkles size={18} />
+              <PixelGlyph size={16} tone="onBrand" />
               {state === "loading" ? "Generating…" : "Generate with AI"}
             </Button>
           </div>
@@ -105,7 +105,7 @@ export default function NewRolePage() {
 }
 
 const inputCls =
-  "w-full rounded-xl border-0 bg-surface-2 px-4 py-2.5 text-sm text-ink ring-1 ring-line outline-none transition-shadow focus:ring-2 focus:ring-brand";
+  "w-full rounded-btn border-0 bg-surface-2 px-4 py-2.5 text-sm text-ink ring-1 ring-line outline-none transition-colors focus:bg-surface focus:ring-1 focus:ring-brand-400";
 
 function Field({ label, children }) {
   return (
@@ -119,8 +119,8 @@ function Field({ label, children }) {
 function EmptyState() {
   return (
     <div className="flex h-full min-h-[480px] flex-col items-center justify-center rounded-card border-2 border-dashed border-line bg-surface/50 p-10 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ai text-ai-ink">
-        <Sparkles size={26} />
+      <span className="grid h-14 w-14 place-items-center rounded-2xl bg-ai ring-1 ring-inset ring-brand-100">
+        <PixelGlyph size={26} />
       </span>
       <h3 className="mt-4 font-display text-lg font-semibold text-ink">
         AI will generate your job description here
@@ -137,7 +137,7 @@ function LoadingState() {
   return (
     <Card className="min-h-[480px] p-8">
       <div className="flex items-center gap-2 text-ai-ink">
-        <Sparkles size={18} className="animate-pulse" />
+        <PixelGlyph size={16} className="animate-pulse" />
         <span className="text-sm font-semibold">AI is writing your job description…</span>
       </div>
       <div className="mt-8 space-y-3">
